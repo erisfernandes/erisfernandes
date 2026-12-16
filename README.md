@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="terminal-extra-claro.svg">
-  <img alt="ERIS" src="terminal-extra.svg">
+  <source media="(prefers-color-scheme: light)" srcset="terminal-claro.svg">
+  <img alt="Eris Fernandes: pixel planet Eris, latest releases of public repositories, contributions this semester, commits, stars and day streak" src="terminal.svg">
 </picture>
 
 ## Projects

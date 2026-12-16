@@ -1,8 +1,7 @@
 name: Atualiza terminal.svg
-# Gera o cabecalho de novo com dados publicos: repositorios publicos, seus commits e o grafico de contribuicoes.
 on:
   schedule:
-    - cron: "0 9 * * 1"   # toda segunda, 6h em Brasilia
+    - cron: "0 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
@@ -13,11 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: python3 terminal.py --extra && python3 terminal.py --extra --claro
+      - run: pip install fonttools brotli
+      - run: python3 terminal.py
         env:
-          GH_TOKEN: ${{ github.token }}  # token do proprio repositorio: so enxerga o que e publico
-      - name: Salva se mudou
-        run: |
+          GH_TOKEN: ${{ github.token }}
+      - run: |
           git diff --quiet -- '*.svg' && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

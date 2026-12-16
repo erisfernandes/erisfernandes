@@ -25,7 +25,7 @@ Free firmware for the first-gen XiaoFang (iSC5) camera. Runs from the SD card, n
 A 24 hour linear clock for the Windows desktop, with 48 half hour blocks that light up as the day goes by.
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/erisfernandes/LoganOS-TVBox"><picture><source media="(prefers-color-scheme: light)" srcset="icones/tvbox-preto.svg"><img src="icones/tvbox-branco.svg" height="44" alt=""></picture></a><br>
+<a href="https://github.com/erisfernandes/LoganOS-TVBox"><img src="icones/tvbox.svg" height="44" alt=""></a><br>
 <a href="https://github.com/erisfernandes/LoganOS-TVBox"><b>LoganOS-TVBox</b></a><br>
 Ready-to-flash Armbian for TV boxes (S805, S905, S912, S922X), with optional LoganOS. Turns an old TV box into a home server.
 </td>

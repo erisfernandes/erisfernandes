@@ -21,7 +21,7 @@ commits = sorted(((c["commit"]["author"]["date"], r, c["sha"][:7], c["commit"]["
 q = '{user(login:"erisfernandes"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount}}}}}}'
 cal = gh("graphql", "-f", "query=" + q)["data"]["user"]["contributionsCollection"]["contributionCalendar"]
 semestre = cal["weeks"][-26:]  # 26 semanas = ultimo semestre
-total = f'{sum(d["contributionCount"] for w in semestre for d in w["contributionDays"]):,}'.replace(",", ".")
+total = f'{sum(d["contributionCount"] for w in semestre for d in w["contributionDays"]):,}'
 
 # planeta em pixel: celulas de 12 px num circulo, luz vindo de cima a esquerda
 L, CX, CY, R = 10, 230, 180, 110
@@ -83,26 +83,26 @@ if EXTRA:  # so dados publicos: repositorios publicos e o grafico de contribuico
     if dias and dias[-1] == 0: dias.pop()  # hoje ainda pode nao ter contribuicao
     seguidos = 0
     while dias and dias.pop() > 0: seguidos += 1
-    num = lambda v: f'<tspan fill="#E9EEEA">{f"{v:,}".replace(",", ".") if isinstance(v, int) else v}</tspan>'
-    col = [(total, "contribuições no semestre", "#FFDF3D"), (f"{ncom:,}".replace(",", "."), "commits", "#E9EEEA"),
-           (str(estrelas), "estrelas", "#E9EEEA"), (str(seguidos), "dias seguidos", "#E9EEEA"), (str(len(repos)), "repositórios", "#E9EEEA")]
+    num = lambda v: f'<tspan fill="#E9EEEA">{f"{v:,}" if isinstance(v, int) else v}</tspan>'
+    col = [(total, "contributions this semester", "#FFDF3D"), (f"{ncom:,}", "commits", "#E9EEEA"),
+           (str(estrelas), "stars", "#E9EEEA"), (str(seguidos), "day streak", "#E9EEEA"), (str(len(repos)), "repositories", "#E9EEEA")]
     xs = [440, 670, 770, 870, 990]
     extra = "".join(f'<text x="{x}" y="352" style="font-family:Bebas;font-size:38px;fill:{c};letter-spacing:1px">{v}</text>'
                     f'<text x="{x}" y="374" style="font-size:12px">{r}</text>' for x, (v, r, c) in zip(xs, col))
 
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="ERIS: os últimos commits dos repositórios públicos e {total} contribuições no último semestre">
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="ERIS: latest commits from public repositories and {total} contributions this semester">
 <style>{css}</style>
 <rect width="1200" height="420" fill="#0A1724"/>
 <ellipse cx="{CX}" cy="{CY}" rx="170" ry="40" transform="rotate(-14 {CX} {CY})" fill="none" stroke="#9DB0BF" stroke-opacity=".35" stroke-dasharray="2 6"/>
 {lua("1;0")}
 <circle cx="{CX}" cy="{CY}" r="{R + 6}" fill="#0A1724"/><g>{"".join(cel)}</g>
 {lua("0;1")}
-<text x="{CX}" y="352" text-anchor="middle" style="font-family:Bebas;font-size:38px;fill:#E9EEEA;letter-spacing:1px">2.326 KM</text>
-<text x="{CX}" y="374" text-anchor="middle" style="font-size:12px">planeta Eris</text>
+<text x="{CX}" y="352" text-anchor="middle" style="font-family:Bebas;font-size:38px;fill:#E9EEEA;letter-spacing:1px">2,326 KM</text>
+<text x="{CX}" y="374" text-anchor="middle" style="font-size:12px">planet Eris</text>
 <text x="440" y="70" style="font-family:Bebas;font-size:64px;fill:#17B3A3;letter-spacing:3px">ERIS</text>
 <text x="440" y="110"><tspan fill="#17B3A3">~/erisfernandes</tspan> $ git log --oneline --all<tspan class="cur" fill="#E9EEEA"> █</tspan></text>
 {"".join(log)}
-{extra or f'<text x="440" y="358"><tspan fill="#FFDF3D">{total}</tspan> contribuições no último semestre     {len(repos)} repositórios públicos</text>' + tira}
+{extra or f'<text x="440" y="358"><tspan fill="#FFDF3D">{total}</tspan> contributions this semester     {len(repos)} public repositories</text>' + tira}
 </svg>'''
 if CLARO:  # troca a paleta escura pela clara, cor a cor
     for esc, cla in {"#0A1724": "#FBFCFA", "#E9EEEA": "#0A1724", "#9DB0BF": "#4A6072", "#17B3A3": "#0E7F74",

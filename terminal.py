@@ -16,7 +16,8 @@ commits = sorted(((c["commit"]["author"]["date"], r, c["sha"][:7], c["commit"]["
                   for r in repos for c in gh(f"repos/erisfernandes/{r}/commits?per_page=3")), reverse=True)[:7]
 q = '{user(login:"erisfernandes"){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionCount}}}}}}'
 cal = gh("graphql", "-f", "query=" + q)["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-total = f'{cal["totalContributions"]:,}'.replace(",", ".")
+semestre = cal["weeks"][-26:]  # 26 semanas = ultimo semestre
+total = f'{sum(d["contributionCount"] for w in semestre for d in w["contributionDays"]):,}'.replace(",", ".")
 
 # planeta em pixel: celulas de 12 px num circulo, luz vindo de cima a esquerda
 L, CX, CY, R = 12, 230, 200, 128
@@ -49,7 +50,7 @@ for k, (data, repo, sha, msg) in enumerate(commits):
                f'<text x="470" y="{y}"><tspan fill="#9DB0BF">{sha}</tspan>  <tspan fill="#17B3A3">{escape(repo)}</tspan>  '
                f'<tspan fill="#E9EEEA">{escape(msg)}</tspan></text></g>')
 # tira de contribuicoes das ultimas semanas, em amarelo
-sem = cal["weeks"][-40:]
+sem = list(semestre)
 while sem and not any(d["contributionCount"] for d in sem[0]["contributionDays"]):
     sem.pop(0)  # sem as semanas vazias do comeco
 maior = max(d["contributionCount"] for w in sem for d in w["contributionDays"]) or 1
@@ -67,7 +68,7 @@ text{{font-family:"Mono",monospace;font-size:14px;fill:#9DB0BF;white-space:pre}}
 
 @media (prefers-reduced-motion:reduce){{.p,.l,.cur{{animation:none}}}}"""
 
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="ERIS: os últimos commits dos repositórios públicos e {total} contribuições no último ano">
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="ERIS: os últimos commits dos repositórios públicos e {total} contribuições no último semestre">
 <style>{css}</style>
 <rect width="1200" height="420" fill="#0A1724"/>
 <ellipse cx="{CX}" cy="{CY}" rx="190" ry="44" transform="rotate(-14 {CX} {CY})" fill="none" stroke="#9DB0BF" stroke-opacity=".35" stroke-dasharray="2 6"/>
@@ -79,7 +80,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="
 <text x="440" y="110"><tspan fill="#17B3A3">~/erisfernandes</tspan> $ git log --oneline --all<tspan class="cur" fill="#E9EEEA"> █</tspan></text>
 <path d="M452 145V{150 + (len(commits)-1)*28 - 5}" stroke="#17B3A3" stroke-width="2" stroke-opacity=".5"/>
 {"".join(log)}
-<text x="470" y="358"><tspan fill="#FFDF3D">{total}</tspan> contribuições no último ano · {len(repos)} repositórios públicos</text>
+<text x="470" y="358"><tspan fill="#FFDF3D">{total}</tspan> contribuições no último semestre · {len(repos)} repositórios públicos</text>
 {tira}
 </svg>'''
 pathlib.Path(__file__).with_name("terminal.svg").write_text(svg, encoding="utf-8")

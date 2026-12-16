@@ -52,8 +52,8 @@ for k, (data, repo, sha, msg) in enumerate(commits):
     msg = msg if len(msg) <= 52 else msg[:51] + "…"
     y = 150 + k * 28
     log.append(f'<g class="l" style="animation-delay:{1.2 + k*0.35:.2f}s">'
-               f'<text x="470" y="{y}"><tspan fill="#9DB0BF">{sha}</tspan>  <tspan fill="#17B3A3">{escape(repo)}</tspan>  '
-               f'<tspan fill="#E9EEEA">{escape(msg)}</tspan></text></g>')
+               f'<text x="440" y="{y}"><tspan fill="#9DB0BF">{sha}</tspan><tspan x="530" fill="#17B3A3">{escape(repo)}</tspan>'
+               f'<tspan x="670" fill="#E9EEEA">{escape(msg)}</tspan></text></g>')
 # tira de contribuicoes das ultimas semanas, em amarelo
 sem = list(semestre)
 while sem and not any(d["contributionCount"] for d in sem[0]["contributionDays"]):
@@ -86,7 +86,7 @@ if EXTRA:  # so dados publicos: repositorios publicos e o grafico de contribuico
     num = lambda v: f'<tspan fill="#E9EEEA">{f"{v:,}".replace(",", ".") if isinstance(v, int) else v}</tspan>'
     col = [(total, "contribuições no semestre", "#FFDF3D"), (f"{ncom:,}".replace(",", "."), "commits", "#E9EEEA"),
            (str(estrelas), "estrelas", "#E9EEEA"), (str(seguidos), "dias seguidos", "#E9EEEA"), (str(len(repos)), "repositórios", "#E9EEEA")]
-    xs = [470, 690, 790, 890, 1010]
+    xs = [440, 670, 770, 870, 990]
     extra = "".join(f'<text x="{x}" y="352" style="font-family:Bebas;font-size:38px;fill:{c};letter-spacing:1px">{v}</text>'
                     f'<text x="{x}" y="374" style="font-size:12px">{r}</text>' for x, (v, r, c) in zip(xs, col))
 
@@ -102,7 +102,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="
 <text x="440" y="70" style="font-family:Bebas;font-size:64px;fill:#17B3A3;letter-spacing:3px">ERIS</text>
 <text x="440" y="110"><tspan fill="#17B3A3">~/erisfernandes</tspan> $ git log --oneline --all<tspan class="cur" fill="#E9EEEA"> █</tspan></text>
 {"".join(log)}
-{extra or f'<text x="470" y="358"><tspan fill="#FFDF3D">{total}</tspan> contribuições no último semestre     {len(repos)} repositórios públicos</text>' + tira}
+{extra or f'<text x="440" y="358"><tspan fill="#FFDF3D">{total}</tspan> contribuições no último semestre     {len(repos)} repositórios públicos</text>' + tira}
 </svg>'''
 if CLARO:  # troca a paleta escura pela clara, cor a cor
     for esc, cla in {"#0A1724": "#FBFCFA", "#E9EEEA": "#0A1724", "#9DB0BF": "#4A6072", "#17B3A3": "#0E7F74",

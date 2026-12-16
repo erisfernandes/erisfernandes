@@ -1,4 +1,3 @@
-"""Gera terminal.svg e terminal-claro.svg com dados publicos do GitHub. Precisa do gh e do fonttools."""
 import base64, io, json, math, pathlib, re, subprocess
 from html import escape
 from fontTools import subset

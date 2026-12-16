@@ -66,22 +66,22 @@ def lua(vis):
 
 CMD = "git log --oneline --all"
 CH = 18 * 0.612
-X0 = 440 + (len(USER) + 5) * CH
-log = "".join(f'<g class="l" style="animation-delay:{2.6 + k*0.3:.2f}s"><text x="440" y="{104 + k*40}">'
-              f'<tspan>{sha}</tspan><tspan x="545" fill="#17B3A3">{escape(r)}</tspan><tspan x="725" fill="#E9EEEA">v{v}</tspan></text></g>'
+X0 = 480 + (len(USER) + 5) * CH
+log = "".join(f'<g class="l" style="animation-delay:{2.6 + k*0.3:.2f}s"><text x="480" y="{104 + k*40}">'
+              f'<tspan>{sha}</tspan><tspan x="585" fill="#17B3A3">{escape(r)}</tspan><tspan x="765" fill="#E9EEEA">v{v}</tspan></text></g>'
               for k, (_, r, sha, v) in enumerate(commits))
 
 col = [(f"{total:,}", "contributions this semester", "#17B3A3"), (f"{ncom:,}", "commits", "#E9EEEA"),
        (str(estrelas), "stars", "#E9EEEA"), (str(seguidos), "day streak", "#E9EEEA")]
 numeros = "".join(f'<text x="{x}" y="356" class="n" style="fill:{c}">{v}</text><text x="{x}" y="384" class="r">{t}</text>'
-                  for x, (v, t, c) in zip([440, 735, 850, 950], col))
+                  for x, (v, t, c) in zip([480, 775, 890, 990], col))
 
 corpo = f'''<rect width="1200" height="420" fill="#0A1724"/>
 <ellipse cx="{CX}" cy="{CY}" rx="170" ry="40" transform="rotate(-14 {CX} {CY})" fill="none" stroke="#9DB0BF" stroke-opacity=".35" stroke-dasharray="2 6"/>
 {lua("1;0")}<circle cx="{CX}" cy="{CY}" r="{R + 6}" fill="#0A1724"/><g fill="#17B3A3">{"".join(cel)}</g>{lua("0;1")}
 <text x="{CX}" y="356" text-anchor="middle" class="n" style="fill:#E9EEEA">2,326 KM</text>
 <text x="{CX}" y="384" text-anchor="middle" class="r">planet Eris</text>
-<text x="440" y="50"><tspan fill="#17B3A3">~/{USER}</tspan> $ </text>
+<text x="480" y="50"><tspan fill="#17B3A3">~/{USER}</tspan> $ </text>
 <clipPath id="dig"><rect class="dig" x="{X0}" y="20" height="40"/></clipPath>
 <text x="{X0}" y="50" clip-path="url(#dig)" fill="#E9EEEA">{CMD}</text>
 <rect class="cur" x="{X0 + 4}" y="34" width="10" height="20" fill="#E9EEEA"/>

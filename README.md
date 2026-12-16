@@ -1,4 +1,7 @@
-![ERIS](terminal.svg)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="terminal-extra-claro.svg">
+  <img alt="ERIS" src="terminal-extra.svg">
+</picture>
 
 ## Projetos
 

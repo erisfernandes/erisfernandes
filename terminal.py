@@ -1,9 +1,9 @@
 """Gera terminal.svg: planeta em pixel + git log real dos repositorios publicos.
-Precisa do gh logado. Uso: python terminal.py <pasta das fontes woff2 do portfolio>"""
+Precisa do gh logado. Uso: python terminal.py [pasta das fontes] (padrao: fontes/ ao lado do script)"""
 import base64, json, math, subprocess, sys, pathlib
 from html import escape
 
-F = pathlib.Path(sys.argv[1])
+F = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).with_name("fontes")
 def gh(*a):
     return json.loads(subprocess.run(["gh", "api", *a], capture_output=True, text=True, encoding="utf-8", check=True).stdout)
 def fonte(nome, arq):
